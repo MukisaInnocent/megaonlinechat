@@ -4,6 +4,11 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://megaonlinechat.com%{REQUEST_URI} [L,R=301]
 
+# ---- SITE SUSPENDED: delete this block to restore the site ----
+ErrorDocument 503 /suspended.html
+RewriteCond %{REQUEST_URI} !^/suspended\.html$
+RewriteRule ^ - [R=503,L]
+
 # ---- Security headers (link scanners check these) ----
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
