@@ -4,10 +4,15 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://megaonlinechat.com%{REQUEST_URI} [L,R=301]
 
-# ---- SITE SUSPENDED: delete this block to restore the site ----
+# ---- SITE SUSPENDS ITSELF from 22 Jan 2027 (paid 1 month on 23 Dec 2026) ----
+# To extend: change the date below (YYYYMMDDHHMMSS). To remove: delete this block.
 ErrorDocument 503 /suspended.html
+RewriteCond %{TIME} >20270121235959
 RewriteCond %{REQUEST_URI} !^/suspended\.html$
 RewriteRule ^ - [R=503,L]
+# Self-check: /__timecheck returns 410 if the server supports date rules
+RewriteCond %{TIME} >20260101000000
+RewriteRule ^__timecheck$ - [R=410,L]
 
 # ---- Security headers (link scanners check these) ----
 <IfModule mod_headers.c>
